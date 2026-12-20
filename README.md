@@ -5,6 +5,7 @@
 
   <p>
     <a href="#-key-features--capabilities">Features</a> •
+    <a href="#-evaluation-workflow-at-a-glance">Workflow</a> •
     <a href="#-research-backed-advancements">Research Foundations</a> •
     <a href="#-system-architecture">Architecture</a> •
     <a href="#-model--inference-stack">Model Stack</a> •
@@ -25,6 +26,14 @@
     <img src="https://img.shields.io/badge/WebSockets-Real--Time_Telemetry-E11D48?style=for-the-badge" />
     <img src="https://img.shields.io/badge/Next.js_14-App_Router_Liquid_UI-black?style=for-the-badge&logo=next.js" />
   </p>
+</div>
+
+<div align="center">
+
+| 🤖 Specialized Agents | ⚖️ Dual-Pass Consensus | 🧬 AST-Based Analysis | 📦 Sequential Batch Pipeline |
+|:---:|:---:|:---:|:---:|
+| 6 agent nodes | ConsJudge | CodeBERT / MiniLM | 5 repositories per window |
+
 </div>
 
 ---
@@ -258,18 +267,20 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## 🔌 API Reference
 
+> **Method legend:** 🟢 POST · 🔵 GET · 🟣 WebSocket
+
 | Method | Endpoint | Description |
 |---|---|---|
-| `POST` | `/api/v1/evaluate/` | Enqueues a single repository for evaluation (`repo_url`, `team_name`). |
-| `POST` | `/api/v1/evaluate/bulk` | Dispatches cohort batch pipeline; automatically chunks into 5-at-a-time sequential execution. |
-| `GET` | `/api/v1/evaluate/batch/{batch_id}` | Returns current batch progress, active chunk index, total chunks, and status. |
-| `GET` | `/api/v1/evaluate/batch/latest/report` | Retrieves the latest AI-generated cohort leaderboard report synthesized by `BatchLeaderboardAgent`. |
-| `GET` | `/api/v1/stats/batch-leaderboard` | Returns current AI Batch Cohort Standings, honor badges, and comparative evaluations. |
-| `GET` | `/api/v1/evaluate/{task_id}/status` | Polls live evaluation state, active agent node, and completion percentage. |
-| `WS` | `/ws/evaluate/{task_id}` | Real-time WebSocket stream delivering live agent thoughts, AST status, and scores. |
-| `WS` | `/ws/live` | Global WebSocket broadcasting all active jobs, batch chunk transitions, and leaderboard synthesis events. |
-| `GET` | `/api/v1/stats/history` | Returns paginated evaluation records, consensus scores, and active queue jobs. |
-| `GET` | `/api/v1/duel/?repo1=...&repo2=...` | Computes head-to-head metric comparison between two audited repositories. |
+| <strong>🟢 POST</strong> | `/api/v1/evaluate/` | Enqueues a single repository for evaluation (`repo_url`, `team_name`). |
+| <strong>🟢 POST</strong> | `/api/v1/evaluate/bulk` | Dispatches cohort batch pipeline; automatically chunks into 5-at-a-time sequential execution. |
+| <strong>🔵 GET</strong> | `/api/v1/evaluate/batch/{batch_id}` | Returns current batch progress, active chunk index, total chunks, and status. |
+| <strong>🔵 GET</strong> | `/api/v1/evaluate/batch/latest/report` | Retrieves the latest AI-generated cohort leaderboard report synthesized by `BatchLeaderboardAgent`. |
+| <strong>🔵 GET</strong> | `/api/v1/stats/batch-leaderboard` | Returns current AI Batch Cohort Standings, honor badges, and comparative evaluations. |
+| <strong>🔵 GET</strong> | `/api/v1/evaluate/{task_id}/status` | Polls live evaluation state, active agent node, and completion percentage. |
+| <strong>🟣 WS</strong> | `/ws/evaluate/{task_id}` | Real-time WebSocket stream delivering live agent thoughts, AST status, and scores. |
+| <strong>🟣 WS</strong> | `/ws/live` | Global WebSocket broadcasting all active jobs, batch chunk transitions, and leaderboard synthesis events. |
+| <strong>🔵 GET</strong> | `/api/v1/stats/history` | Returns paginated evaluation records, consensus scores, and active queue jobs. |
+| <strong>🔵 GET</strong> | `/api/v1/duel/?repo1=...&repo2=...` | Computes head-to-head metric comparison between two audited repositories. |
 
 ---
 
