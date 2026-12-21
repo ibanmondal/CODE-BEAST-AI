@@ -369,3 +369,237 @@ Built for software engineering audits, hackathon cohort judging, and automated t
 - *ACM FSE 2025: AutoReview: Automated Code Review via Detect-Locate-Repair*
 - *ConsJudge 2025: Inter-Judge Variance & Multi-Pass LLM Evaluation*
 - *ASTNN: A Novel Neural Source Code Representation for AST Clones*
+
+
+----------------------------------------------------------------------------------------------------------------------------------------
+
+## 🛠️ Troubleshooting
+
+Here are some common issues and their possible solutions when running CodeBeast AI locally.
+
+| Problem | Possible solution |
+|---|---|
+| Backend fails to start | Check Python version and install dependencies using `pip install -r requirements.txt`. |
+| Frontend does not start | Run `npm install` inside the `frontend` directory. |
+| Environment variables missing | Check that `backend/.env` is configured with the required API keys. |
+| Redis connection error | Ensure Redis is running and accessible. |
+| Celery worker not starting | Activate the backend virtual environment and check the Celery configuration. |
+| API is not responding | Check that the FastAPI server is running on port `8000`. |
+| Frontend cannot connect to backend | Verify the API URL configuration and backend availability. |
+
+### Troubleshooting workflow
+
+```mermaid
+flowchart TD
+    A["Application Issue"] --> B{"Which component?"}
+    B --> C["Frontend"]
+    B --> D["Backend"]
+    B --> E["Worker / Redis"]
+    C --> F["Check npm install and frontend configuration"]
+    D --> G["Check Python, dependencies and .env"]
+    E --> H["Check Redis and Celery configuration"]
+    F --> I["Restart and test"]
+    G --> I
+    H --> I
+    I --> J["Verify application"]
+```
+
+---
+
+## 🤝 Contribution Guide
+
+We welcome contributions that improve CodeBeast AI, including documentation improvements, bug fixes, feature enhancements, and testing.
+
+### How to contribute
+
+1. Fork the repository.
+2. Clone your fork.
+3. Create a new branch.
+4. Make your changes.
+5. Test your changes.
+6. Commit and push your changes.
+7. Open a Pull Request.
+
+### Contribution workflow
+
+```mermaid
+flowchart TD
+    A["Original Repository"] --> B["Fork Repository"]
+    B --> C["Clone Your Fork"]
+    C --> D["Create Feature Branch"]
+    D --> E["Make Changes"]
+    E --> F["Test Changes"]
+    F --> G["Commit Changes"]
+    G --> H["Push Branch"]
+    H --> I["Create Pull Request"]
+    I --> J["Review and Merge"]
+```
+
+### Git commands
+
+Replace `YOUR-USERNAME` with your GitHub username.
+
+```bash
+# Clone your fork
+git clone https://github.com/YOUR-USERNAME/CODE-BEAST-AI.git
+
+# Enter project directory
+cd CODE-BEAST-AI
+
+# Create a new branch
+git checkout -b feature/your-contribution
+
+# Check changed files
+git status
+
+# Stage your changes
+git add .
+
+# Commit your changes
+git commit -m "Describe your contribution"
+
+# Push your branch
+git push origin feature/your-contribution
+```
+
+After pushing, open your fork on GitHub and create a Pull Request against the original repository.
+
+### Contribution guidelines
+
+- Keep changes focused and relevant.
+- Follow the existing project structure.
+- Write clear commit messages.
+- Test changes before submitting.
+- Update documentation when necessary.
+- Avoid committing API keys, passwords, or `.env` files.
+- Do not overwrite existing contributors' work.
+
+---
+
+## 🔌 API Usage Examples
+
+CodeBeast AI provides REST API endpoints and WebSocket connections for repository evaluation and live progress monitoring.
+
+**Base URL (local development):**
+
+```text
+http://localhost:8000
+```
+
+### 1. Submit a repository for evaluation
+
+**Endpoint:** `POST /api/v1/evaluate/`
+
+Example using cURL:
+
+```bash
+curl -X POST "http://localhost:8000/api/v1/evaluate/" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "repo_url": "https://github.com/owner/repository",
+    "team_name": "Example Team"
+  }'
+```
+
+### 2. Check evaluation status
+
+**Endpoint:** `GET /api/v1/evaluate/{task_id}/status`
+
+Replace `{task_id}` with the task ID returned when submitting an evaluation.
+
+```bash
+curl "http://localhost:8000/api/v1/evaluate/YOUR_TASK_ID/status"
+```
+
+### 3. Submit a bulk evaluation
+
+**Endpoint:** `POST /api/v1/evaluate/bulk`
+
+This endpoint supports cohort evaluation. Refer to the interactive API documentation for the exact request body and required fields.
+
+### 4. Connect to live evaluation updates
+
+**WebSocket endpoint:**
+
+```text
+ws://localhost:8000/ws/evaluate/{task_id}
+```
+
+For global live updates:
+
+```text
+ws://localhost:8000/ws/live
+```
+
+### 5. Explore the API documentation
+
+Start the backend and visit:
+
+```text
+http://localhost:8000/docs
+```
+
+The Swagger UI provides the available endpoints, request schemas, parameters, and response information.
+
+---
+
+## ❓ Frequently Asked Questions (FAQ)
+
+<details>
+<summary><strong>1. What is CodeBeast AI?</strong></summary>
+
+CodeBeast AI is an AI-powered code review platform that evaluates GitHub repositories across six areas: security, architecture, performance, testing, database design, and originality.
+
+</details>
+
+<details>
+<summary><strong>2. Can I evaluate my own GitHub repository?</strong></summary>
+
+Yes. You can submit a GitHub repository URL through the application for evaluation.
+
+</details>
+
+<details>
+<summary><strong>3. Does CodeBeast AI support batch evaluation?</strong></summary>
+
+Yes. It supports cohort evaluation through its bulk evaluation API and provides leaderboard functionality.
+
+</details>
+
+<details>
+<summary><strong>4. Which technologies are used?</strong></summary>
+
+The project uses Next.js, TypeScript, Tailwind CSS, FastAPI, Python, Celery, Redis, LangGraph, FAISS, and AI/LLM services.
+
+</details>
+
+<details>
+<summary><strong>5. How can I monitor evaluation progress?</strong></summary>
+
+The application uses WebSocket connections to provide live evaluation updates.
+
+</details>
+
+<details>
+<summary><strong>6. Where can I find API documentation?</strong></summary>
+
+Start the backend and open `http://localhost:8000/docs` to explore the Swagger API documentation.
+
+</details>
+
+<details>
+<summary><strong>7. Can I contribute to CodeBeast AI?</strong></summary>
+
+Yes. Fork the repository, create a branch, make your changes, and submit a Pull Request.
+
+</details>
+
+<details>
+<summary><strong>8. Where can I report bugs or request features?</strong></summary>
+
+You can report bugs, suggest improvements, or request features through the repository's GitHub Issues section.
+
+</details>
+
+---
+
