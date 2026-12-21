@@ -3,6 +3,8 @@
   <p><strong>Enterprise Software Intelligence & Multi-Agent Repository Evaluation Platform</strong></p>
   <p><em>Engineered for Technical Hiring, Hackathon Cohort Judging, and Automated AST-Powered Code Audits</em></p>
 
+  <p><strong><a href="https://code-beast-ai-mu.vercel.app/">Launch Code Beast AI</a> &middot; <a href="https://code-beast-ai-showcase-site-lm1u.vercel.app/">View project portfolio</a></strong></p>
+
   <p>
     <a href="#-key-features--capabilities">Features</a> •
     <a href="#-evaluation-workflow-at-a-glance">Workflow</a> •

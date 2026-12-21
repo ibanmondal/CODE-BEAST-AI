@@ -8,7 +8,7 @@
 // ==========================================
 // 1. Global Target Application Configuration
 // ==========================================
-const DEFAULT_APP_URL = "https://code-beast-99if6grx2-ibanmondals-projects.vercel.app/";
+const DEFAULT_APP_URL = "https://code-beast-ai-mu.vercel.app/";
 let currentAppUrl = localStorage.getItem("codebeast_target_url") || DEFAULT_APP_URL;
 
 function updateLaunchLinks() {

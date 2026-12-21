@@ -1,5 +1,7 @@
 # ⚡ Code Beast AI — Showcase & Marketing Landing Website
 
+[**Launch Code Beast AI**](https://code-beast-ai-mu.vercel.app/) | [**View project portfolio**](https://code-beast-ai-showcase-site-lm1u.vercel.app/)
+
 This directory contains the standalone, high-performance showcase website for **Code Beast AI**. It is designed to be hosted anywhere (Vercel, Netlify, GitHub Pages, Cloudflare Pages, AWS S3) with **zero dependencies, instant CDN loading, and zero build steps**.
 
 ---
@@ -39,7 +41,7 @@ This directory contains the standalone, high-performance showcase website for **
 ## ⚙️ Setting Your Live Application URL
 
 By default, the buttons point to:
-`https://code-beast-ep13aimh-ibanmondals-projects.vercel.app`
+`https://code-beast-ai-mu.vercel.app`
 
 Visitors (or you) can change this anytime by clicking the **⚙️ Target URL** button in the navbar, which persists in browser `localStorage`.
 
