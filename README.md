@@ -1,57 +1,100 @@
 <div align="center">
-  <h1>⚡ CodeBeast AI ⚡</h1>
-  <p><strong>Enterprise Software Intelligence & Multi-Agent Repository Evaluation Platform</strong></p>
-  <p><em>Engineered for Technical Hiring, Hackathon Cohort Judging, and Automated AST-Powered Code Audits</em></p>
-
-  <p><strong><a href="https://code-beast-ai-mu.vercel.app/">Launch Code Beast AI</a> &middot; <a href="https://code-beast-ai-showcase-site-lm1u.vercel.app/">View project portfolio</a></strong></p>
-
+  <h1>⚡ CodeBeast AI</h1>
+  <p><strong>AI code review for GitHub repositories</strong></p>
+  <p>Audit a codebase, compare two projects, or rank a whole cohort.<br>Six agents review security, architecture, performance, tests, databases, and originality.</p>
   <p>
-    <a href="#-key-features--capabilities">Features</a> •
-    <a href="#-evaluation-workflow-at-a-glance">Workflow</a> •
-    <a href="#-research-backed-advancements">Research Foundations</a> •
-    <a href="#-system-architecture">Architecture</a> •
-    <a href="#-model--inference-stack">Model Stack</a> •
-    <a href="#-quickstart">Quickstart</a> •
-    <a href="#-api-endpoints">API Reference</a> •
-    <a href="#-automated-verification-suite">Verification Suite</a>
+    <a href="https://code-beast-ai-mu.vercel.app/"><img src="https://img.shields.io/badge/Launch_CodeBeast_AI-0369A1?style=for-the-badge" alt="Launch CodeBeast AI"></a>
+    <a href="https://code-beast-ai-showcase-site-lm1u.vercel.app/"><img src="https://img.shields.io/badge/Project_Portfolio-172554?style=for-the-badge" alt="View project portfolio"></a>
   </p>
-
   <p>
-    <img src="https://img.shields.io/badge/LangGraph-6--Agent_Orchestrator-3B82F6?style=for-the-badge&logo=langchain" />
-    <img src="https://img.shields.io/badge/ConsJudge-Multi--Pass_Consensus-10B981?style=for-the-badge" />
-    <img src="https://img.shields.io/badge/AutoReview-Detect_Locate_Repair-F43F5E?style=for-the-badge" />
-    <img src="https://img.shields.io/badge/AST_%26_CodeBERT-Originality_Engine-8B5CF6?style=for-the-badge" />
-    <img src="https://img.shields.io/badge/BatchAgent-Cohort_Leaderboard_AI-EAB308?style=for-the-badge" />
-    <img src="https://img.shields.io/badge/Pipeline-5--at--a--Time_Sequential-06B6D4?style=for-the-badge" />
-    <img src="https://img.shields.io/badge/FastAPI-High_Speed_Bulk_API-009688?style=for-the-badge&logo=fastapi" />
-    <img src="https://img.shields.io/badge/Celery-4--Thread_Worker_Fan--Out-37814A?style=for-the-badge&logo=celery" />
-    <img src="https://img.shields.io/badge/WebSockets-Real--Time_Telemetry-E11D48?style=for-the-badge" />
-    <img src="https://img.shields.io/badge/Next.js_14-App_Router_Liquid_UI-black?style=for-the-badge&logo=next.js" />
+    <a href="#performance-metrics">Performance</a> &nbsp;·&nbsp;
+    <a href="#features">Features</a> &nbsp;·&nbsp;
+    <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+    <a href="#quickstart">Quickstart</a> &nbsp;·&nbsp;
+    <a href="#api-reference">API</a> &nbsp;·&nbsp;
+    <a href="#verification">Tests</a>
   </p>
-</div>
-
-<div align="center">
-
-| 🤖 Specialized Agents | ⚖️ Dual-Pass Consensus | 🧬 AST-Based Analysis | 📦 Sequential Batch Pipeline |
-|:---:|:---:|:---:|:---:|
-| 6 agent nodes | ConsJudge | CodeBERT / MiniLM | 5 repositories per window |
-
 </div>
 
 ---
 
-## 🚀 Key Features & Capabilities
+| [Review a repository](https://code-beast-ai-mu.vercel.app/analysis) | [Compare two projects](https://code-beast-ai-mu.vercel.app/duel) | [Evaluate a cohort](https://code-beast-ai-mu.vercel.app/upload) |
+| :--- | :--- | :--- |
+| Paste a GitHub URL to get a scored report with findings and suggested fixes. | Compare scores across six dimensions and see where the projects differ. | Upload a CSV, follow each job, and explore the [leaderboard](https://code-beast-ai-mu.vercel.app/leaderboard). |
 
-### 1. Multi-Agent Autonomous Evaluation Pipeline
-CodeBeast AI runs 6 specialized agent nodes concurrently over a Tree-Sitter parsed repository:
-- **AutoReview Security Agent**: Classifies CWE taxonomy (CWE-89, CWE-798, CWE-78), locates vulnerable AST coordinate spans, and generates actionable unified git diff repairs.
-- **Architecture & Modularity Agent**: Evaluates SOLID principles, package modularity, separation of concerns, and dependency inversion.
-- **Performance & Algorithmic Agent**: Analyzes asymptotic time/space complexity, async non-blocking I/O primitives, and resource caching.
-- **Testing & QA Agent**: Analyzes test assertion density, pytest/jest frameworks, CI/CD regression safety, and branch coverage.
-- **Database & Persistence Agent**: Inspects relational schema normalization, index boundaries, ORM query patterns, and connection pooling.
-- **Semantic Originality & Clone Vector Engine**: Normalizes AST syntax trees with Tree-Sitter and computes CodeBERT / MiniLM vector embeddings against template corpora to calculate a true **Originality Score (0–100)** and flag boilerplate clones.
+## Performance metrics
 
-### 2. ConsJudge: Dual-Pass Inter-Judge Consensus
+### Local benchmark
+
+The [context builder](backend/app/services/context_builder.py) prepared a directory tree and a 25-file snippet index in **15.8 ms** on the median run. This measures local preparation only. Cloning, queue time, and AI inference happen separately.
+
+| Workload | Timed runs | Median | 95th percentile |
+| :--- | ---: | ---: | ---: |
+| `backend/app` · 28 Python files | 50 | **15.8 ms** | **17.4 ms** |
+
+<details>
+<summary>Reproduce the benchmark with Python 3.11</summary>
+
+Measured on Windows with Python 3.11.9 and an AMD Ryzen 5 4600H. Run from the repository root. The first run warms the filesystem cache. Each subsequent run writes a fresh index in a temporary copy of the source tree.
+
+```python
+import json, statistics, tempfile, time
+from pathlib import Path
+from shutil import copytree, ignore_patterns
+from backend.app.services.context_builder import ContextBuilder
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = copytree("backend/app", Path(tmp) / "app", ignore=ignore_patterns("__pycache__"))
+    times = []
+    for _ in range(51):
+        start = time.perf_counter()
+        result = ContextBuilder(str(root)).build_context()
+        times.append((time.perf_counter() - start) * 1000)
+        index = Path(result["faiss_index_path"])
+        assert len(json.loads(index.read_text())) == 25
+        index.unlink()
+    runs = sorted(times[1:])
+    print(statistics.median(runs), runs[47])
+```
+
+</details>
+
+### Evaluation history
+
+The [October 18–19, 2026 snapshot](codebeast.db) contains **332 jobs** across **114 distinct repository URLs** after excluding five demo records. Of those jobs, **176 completed (53.0%)** and **156 failed**.
+
+| Job type | Completed / submitted | Completion rate | Median elapsed | 95th percentile |
+| :--- | ---: | ---: | ---: | ---: |
+| Individual | 68 / 125 | 54.4% | 10m 06s | 27m 37s |
+| Batch item | 108 / 207 | 52.2% | 1h 02m 23s | 1h 50m 28s |
+| **All jobs** | **176 / 332** | **53.0%** | **27m 02s** | **1h 47m 24s** |
+
+Elapsed time includes queueing. Half of completed individual jobs finished within about 10 minutes. For completed batch items, the median was just over an hour.
+
+<details>
+<summary>How to interpret the results</summary>
+
+- The counts come from `analysis_jobs` in the bundled SQLite database. The [demo data script](backend/seed_real_data.py) uses IDs starting with `job-`, so those records are excluded.
+- A job with a non-null `batch_id` counts as one batch item. Multiple submissions of the same URL count as separate jobs.
+- Timings use `completed_at - created_at` for completed jobs only. The 95th percentile uses the nearest rank. These historical results can differ from the current deployment.
+
+</details>
+
+## Features
+
+| Review area | What the report covers |
+| :--- | :--- |
+| **Security** | Vulnerability categories, affected code, and suggested patches |
+| **Architecture** | Module boundaries, dependencies, and separation of concerns |
+| **Performance** | Algorithmic complexity, blocking operations, and caching |
+| **Testing** | Assertions, test frameworks, and continuous integration |
+| **Database** | Schema design, indexing, and query patterns |
+| **Originality** | Similarity to known templates and potential code duplication |
+
+<details>
+<summary><strong>Explore scoring, live progress, batch processing, and reports</strong></summary>
+
+### ConsJudge: Dual-Pass Inter-Judge Consensus
 Single LLM passes often suffer from hallucinated variance and prompt sensitivity. CodeBeast AI deploys **ConsJudge**, a dual-pass supervisor system:
 - Runs independent evaluation passes across different high-capacity foundation models (Groq Llama 3.3 70B & NaraRouter Claude/GPT-4o).
 - Calculates the inter-judge variance margin ($\pm \text{points}$) and statistical agreement.
@@ -60,17 +103,17 @@ Single LLM passes often suffer from hallucinated variance and prompt sensitivity
   - `MODERATE_CONFIDENCE` (variance $\le 4.0$ points)
   - `LOW_CONFIDENCE` (re-evaluation recommendation)
 
-### 3. True Real-Time WebSocket Telemetry
+### Live progress over WebSockets
 - Replaced synthetic mock client timers with live bidirectional WebSockets (`/ws/evaluate/{task_id}` and `/ws/live`).
 - Streams real task state changes, AST clone scan progress, agent execution thoughts, and ConsJudge consensus events directly from the Celery worker pool to the frontend.
 
-### 4. 5-at-a-Time Sequential Window Batch Pipeline (`POST /api/v1/evaluate/bulk`)
+### Batch processing in groups of five (`POST /api/v1/evaluate/bulk`)
 - **Controlled 5-Repo Windowing**: Ingests batches of any size (from 5 to 500+ repositories) and slices them into sequential chunks of 5.
 - **Zero Resource Contention**: Evaluates each repository one-by-one within the active window. This eliminates git workspace lock contention, prevents out-of-memory crashes, and respects LLM rate limits.
 - **Real-Time Step Tracker UI**: The `/upload` interface displays an interactive 5-slot pipeline tracker showing live progress (`Waiting`, `Analyzing AST & Agents...`, `Completed`) for each repository in the current window.
 - **Batch State Persistence**: Tracks chunk progress (`current_chunk / total_chunks`) in the database (`BatchEvaluation`), broadcasting real-time WebSocket events (`BATCH_CHUNK_STARTED`, `BATCH_ITEM_EVALUATING`, `BATCH_ITEM_COMPLETED`, `BATCH_LEADERBOARD_SYNTHESIZING`, `BATCH_COMPLETED`).
 
-### 5. Autonomous Batch Leaderboard Agent (`BatchLeaderboardAgent`)
+### Autonomous Batch Leaderboard Agent (`BatchLeaderboardAgent`)
 - **End-of-Batch AI Synthesis**: Once the final 5-repo window finishes, the specialized `BatchLeaderboardAgent` automatically activates.
 - **Deep Comparative Analysis**: Gathers all evaluation metrics, security audits, architecture ratings, and originality scores across the entire batch cohort.
 - **Honor Badges & Distinctions**:
@@ -82,21 +125,23 @@ Single LLM passes often suffer from hallucinated variance and prompt sensitivity
 - **Cohort Intelligence**: Synthesizes an executive overview, systemic strengths, and critical areas for cohort growth.
 - **Dual-Layer Architecture**: Powered by Groq LLMs with an automated deterministic mathematical fallback engine, guaranteeing reliable rankings even during API provider outages.
 
-### 6. Dynamic Submitter & Organization Mapping
+### Dynamic Submitter & Organization Mapping
 - Automatically extracts the real GitHub organization or developer username (`https://github.com/:owner/:repo`) directly from the repository target.
 - Associates proper team names dynamically across batch uploads, leaderboards, and reports rather than using static hardcoded placeholders.
 
-### 7. Clean, Bulleted Executive Audits
+### Downloadable reports
 - Generates structured, readable executive summaries formatted in clean bullet points for strengths, security alerts, and architectural weaknesses.
 - Provides downloadable JSON & Markdown audit reports ready for hackathon judges and technical recruiters.
 
-### 8. Repo Duel: Head-to-Head Architectural Comparison
+### Repo Duel: Head-to-Head Architectural Comparison
 - Compare two candidate or student repositories side-by-side.
 - Renders 6-dimensional radar charts, metric deltas, and automated tie-breaking with ConsJudge synthesis.
 
-### 9. Dual-View Leaderboard Experience (`/leaderboard`)
+### Dual-View Leaderboard Experience (`/leaderboard`)
 - **Global Standings**: Persistent all-time leaderboard showing all evaluated repositories with filtering, search, and ConsJudge confidence filters.
 - **AI Batch Cohort Standings**: Dedicated view powered directly by the `BatchLeaderboardAgent`, rendering honor badge trophy cards, AI executive commentary, and comparative cohort standings.
+
+</details>
 
 ---
 
@@ -110,7 +155,7 @@ Single LLM passes often suffer from hallucinated variance and prompt sensitivity
 
 ---
 
-## 🏗️ System Architecture
+## Architecture
 
 ```mermaid
 graph TD
@@ -173,8 +218,8 @@ graph TD
 CodeBeast AI is powered by high-throughput foundation models through optimized provider routing:
 
 - **Groq Cloud API**:
-  - Primary Model: `llama-3.3-70b-versatile` (ultra-low-latency 300+ tok/s evaluation for security, architecture, and synthesis).
-  - Fast Model: `llama-3.1-8b-instant` (sub-second Tree-Sitter AST preprocessing & metadata indexing).
+  - Primary Model: `llama-3.3-70b-versatile` for security, architecture, and synthesis.
+  - Fast Model: `llama-3.1-8b-instant`.
   - Multi-key failover with automatic rotation across `GROQ_FALLBACK_KEYS`.
 - **NaraRouter (OpenRouter-Compatible Gateway)**:
   - Multi-model supervisor pass and cross-provider consensus verification.
@@ -184,7 +229,7 @@ CodeBeast AI is powered by high-throughput foundation models through optimized p
 
 ---
 
-## ⚡ Quickstart
+## Quickstart
 
 ### Option A: One-Click Runner (Windows PowerShell / Batch)
 
@@ -267,7 +312,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## 🔌 API Reference
+## API reference
 
 > **Method legend:** 🟢 POST · 🔵 GET · 🟣 WebSocket
 
@@ -286,7 +331,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## 🧪 Automated Verification Suite
+## Verification
 
 Run our comprehensive verification suite to test the multi-agent system, 5-repo pipeline, and research foundations:
 
